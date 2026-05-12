@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew & Bean — Specialty Coffee</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --brown-dark:  #2c1a0e;
+      --brown-mid:   #5c3317;
+      --brown-light: #a0522d;
+      --cream:       #fdf6ee;
+      --accent:      #c8860a;
+      --text:        #3b2412;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(44, 26, 14, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2.5rem;
+    }
+    nav .logo {
+      color: #fff; font-size: 1.4rem; letter-spacing: .12em; font-weight: bold;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: #e8d5b7; text-decoration: none; font-size: .9rem;
+      letter-spacing: .06em; transition: color .2s;
+    }
+    nav ul a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(44,26,14,.55) 0%, rgba(44,26,14,.2) 60%, var(--cream) 100%),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 6rem 1.5rem 3rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: #fff; line-height: 1.1;
+      text-shadow: 0 2px 18px rgba(0,0,0,.45);
+    }
+    .hero p {
+      margin-top: 1.2rem; color: #ffe9ca;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      max-width: 520px; line-height: 1.7;
+    }
+    .hero a {
+      margin-top: 2.2rem; display: inline-block;
+      background: var(--accent); color: #fff;
+      padding: .85rem 2.4rem; border-radius: 50px;
+      text-decoration: none; font-size: 1rem; letter-spacing: .08em;
+      transition: background .25s, transform .2s;
+    }
+    .hero a:hover { background: var(--brown-light); transform: translateY(-2px); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 1.5rem; }
+    .section-title {
+      text-align: center; font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--brown-dark); margin-bottom: .5rem;
+    }
+    .divider {
+      width: 56px; height: 3px; background: var(--accent);
+      margin: .6rem auto 3rem;
+    }
+
+    /* ── MENU ── */
+    .menu { background: #fff; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; max-width: 960px; margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--cream); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.07);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+    .menu-card img { width: 100%; height: 180px; object-fit: cover; }
+    .menu-card-body { padding: 1.2rem; }
+    .menu-card h3 { font-size: 1.15rem; color: var(--brown-dark); margin-bottom: .35rem; }
+    .menu-card p { font-size: .88rem; color: #7a5c3a; line-height: 1.6; }
+    .menu-card .price {
+      display: inline-block; margin-top: .8rem;
+      background: var(--accent); color: #fff;
+      padding: .25rem .85rem; border-radius: 20px; font-size: .85rem;
+    }
+
+    /* ── STORY ── */
+    .story-inner {
+      max-width: 800px; margin: 0 auto;
+      display: flex; gap: 3rem; align-items: center; flex-wrap: wrap;
+    }
+    .story-inner img {
+      width: 340px; max-width: 100%; border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.13);
+    }
+    .story-text h2 { font-size: 1.9rem; color: var(--brown-dark); margin-bottom: 1rem; }
+    .story-text p { line-height: 1.9; color: #5a3e28; font-size: .97rem; }
+
+    /* ── HOURS ── */
+    .hours { background: var(--brown-dark); color: #e8d5b7; text-align: center; }
+    .hours .section-title { color: #fff; }
+    .hours-grid {
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      max-width: 700px; margin: 0 auto;
+    }
+    .hours-item h4 { font-size: 1rem; letter-spacing: .07em; color: var(--accent); }
+    .hours-item p { margin-top: .3rem; font-size: 1.1rem; color: #f5e6d0; }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      max-width: 600px; margin: 0 auto; text-align: center;
+    }
+    .contact-inner p { line-height: 1.9; color: #5a3e28; margin-bottom: .4rem; }
+    .contact-inner a { color: var(--accent); text-decoration: none; }
+    .contact-inner a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dark); color: #8a6a4a;
+      text-align: center; padding: 1.6rem 1rem; font-size: .85rem;
+    }
+    footer span { color: #c8860a; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">☕ Brew &amp; Bean</div>
+    <ul>
+      <li><a href="#menu">메뉴</a></li>
+      <li><a href="#story">스토리</a></li>
+      <li><a href="#hours">영업시간</a></li>
+      <li><a href="#contact">오시는 길</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>한 잔의 커피,<br>하루의 시작</h1>
+    <p>엄선된 스페셜티 원두로 매일 아침 신선하게 로스팅합니다.<br>당신만의 특별한 순간을 Brew &amp; Bean에서.</p>
+    <a href="#menu">메뉴 보기</a>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <h2 class="section-title">시그니처 메뉴</h2>
+    <div class="divider"></div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=70" alt="에스프레소" />
+        <div class="menu-card-body">
+          <h3>시그니처 에스프레소</h3>
+          <p>에티오피아 예가체프 원두의 과일향과 깔끔한 산미.</p>
+          <span class="price">4,500원</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=70" alt="라떼" />
+        <div class="menu-card-body">
+          <h3>크리미 카페라떼</h3>
+          <p>부드러운 스팀 밀크와 리치한 에스프레소의 조화.</p>
+          <span class="price">5,500원</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=70" alt="콜드브루" />
+        <div class="menu-card-body">
+          <h3>스로우 콜드브루</h3>
+          <p>24시간 저온 추출, 깊고 진한 커피 본연의 맛.</p>
+          <span class="price">6,000원</span>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d7?w=600&q=70" alt="크로와상" />
+        <div class="menu-card-body">
+          <h3>버터 크로와상</h3>
+          <p>매일 아침 직접 구운 바삭하고 촉촉한 크로와상.</p>
+          <span class="price">3,800원</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <h2 class="section-title">우리의 이야기</h2>
+    <div class="divider"></div>
+    <div class="story-inner">
+      <img src="https://images.unsplash.com/photo-1442975631115-c4f7b05b8a2c?w=700&q=75" alt="카페 내부" />
+      <div class="story-text">
+        <h2>커피에 담긴 진심</h2>
+        <p>
+          Brew &amp; Bean은 2018년, 커피 한 잔이 사람을 연결한다는 믿음으로 시작됐습니다.<br><br>
+          바리스타 챔피언십 3회 수상 경력의 로스터가 직접 산지를 방문해 원두를 선별하고,
+          최적의 로스팅 프로파일로 각 원두의 개성을 끌어냅니다.<br><br>
+          매장에 들어서는 순간, 갓 볶은 커피향이 당신을 반깁니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section class="hours" id="hours">
+    <h2 class="section-title">영업시간</h2>
+    <div class="divider"></div>
+    <div class="hours-grid">
+      <div class="hours-item">
+        <h4>평일</h4>
+        <p>오전 8:00 — 오후 9:00</p>
+      </div>
+      <div class="hours-item">
+        <h4>주말 &amp; 공휴일</h4>
+        <p>오전 9:00 — 오후 10:00</p>
+      </div>
+      <div class="hours-item">
+        <h4>브런치 타임</h4>
+        <p>오전 10:00 — 오후 2:00</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">오시는 길</h2>
+    <div class="divider"></div>
+    <div class="contact-inner">
+      <p>📍 서울특별시 마포구 연남동 000-00 1층</p>
+      <p>🚇 홍대입구역 3번 출구 도보 5분</p>
+      <p>📞 <a href="tel:02-000-0000">02-000-0000</a></p>
+      <p>📧 <a href="mailto:hello@brewandbean.kr">hello@brewandbean.kr</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>Brew &amp; Bean</span>. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
